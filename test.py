@@ -15,7 +15,11 @@ server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 s=socket.socket();s.bind(('127.0.0.1',0))
 urls=['http://127.0.0.1:%d/%d'%(server.server_port,n) for n in (200,403,503)]+['http://127.0.0.1:%d/'%s.getsockname()[1],'https://www.google.com']
-with zipfile.ZipFile('VTMonitor-3.2.zip','w',compression=zipfile.ZIP_DEFLATED) as z:z.write('VTMonitor.exe');z.write('README.md')
+with zipfile.ZipFile('VTMonitor-3.2.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+ for name in ['VTMonitor.exe','README.md','LICENSE']:
+  z.write(name)
+ for name in ['Channels.cs','Direct.cs','Features.cs','Monitor.cs','Settings.cs','Smtp.cs','V3.cs','View.xaml','build.cmd','test.py','README.md','LICENSE']:
+  z.write(name,'src/'+name)
 with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as d:
  with zipfile.ZipFile('VTMonitor-3.2.zip') as z:assert not z.testzip();z.extractall(d)
  report=Path(d)/'test.txt'

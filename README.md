@@ -1,5 +1,9 @@
 # VT Monitor
 
+## Licença
+
+O VT Monitor é software livre, distribuído sob a GNU General Public License, exclusivamente na versão 3 (`GPL-3.0-only`), sem garantia, nos termos do arquivo [LICENSE](LICENSE). O pacote ZIP contém o código-fonte correspondente em `src/`.
+
 Monitor de disponibilidade para Windows, em C# e WPF. Na primeira execução há apenas um monitor: **Google**. Não são importadas contas, sites ou configurações de outras instalações. Se remover o Google, ele não será recriado ao reiniciar.
 
 ## Compilar e executar
