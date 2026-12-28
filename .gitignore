@@ -1,0 +1,15 @@
+# Dados, segredos e saídas locais
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/build.cmd
+!/test.py
+!/View.xaml
+!/Channels.cs
+!/Direct.cs
+!/Features.cs
+!/Monitor.cs
+!/Settings.cs
+!/Smtp.cs
+!/V3.cs
