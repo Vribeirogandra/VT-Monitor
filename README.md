@@ -1,5 +1,7 @@
 # VT Monitor
 
+**Autor:** Victor Hugo Ribeiro Gandra
+
 ## Licença
 
 O VT Monitor é software livre, distribuído sob a GNU General Public License, exclusivamente na versão 3 (`GPL-3.0-only`), sem garantia, nos termos do arquivo [LICENSE](LICENSE). O pacote ZIP contém o código-fonte correspondente em `src/`.

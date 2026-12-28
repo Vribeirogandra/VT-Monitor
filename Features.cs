@@ -22,7 +22,7 @@ partial class MonitorApp {
  static void Show(){w.Show();w.WindowState=WindowState.Normal;w.Activate();}
  static void Init(bool test){testing=test;Directory.CreateDirectory(Path.GetDirectoryName(file));
  if(!test)Seed(file);
- tray=new Forms.NotifyIcon{Text="VT Monitor 3.2",Icon=System.Drawing.SystemIcons.Application,Visible=true};var menu=new Forms.ContextMenuStrip();menu.Items.Add("Abrir painel",null,(o,e)=>Show());menu.Items.Add("Verificar agora",null,(o,e)=>Verify());menu.Items.Add("Sair",null,(o,e)=>w.Close());tray.ContextMenuStrip=menu;tray.DoubleClick+=(o,e)=>Show();
+ tray=new Forms.NotifyIcon{Text="VT Monitor 3.2",Icon=System.Drawing.SystemIcons.Application,Visible=true};var menu=new Forms.ContextMenuStrip();menu.Items.Add("Abrir painel",null,(o,e)=>Show());menu.Items.Add("Verificar agora",null,(o,e)=>Verify());menu.Items.Add("Sobre o VT Monitor",null,(o,e)=>MessageBox.Show("VT Monitor 3.2\nAutor: Victor Hugo Ribeiro Gandra\nLicença: GNU GPL v3.0 (GPL-3.0-only)","Sobre o VT Monitor",MessageBoxButton.OK,MessageBoxImage.Information));menu.Items.Add("Sair",null,(o,e)=>w.Close());tray.ContextMenuStrip=menu;tray.DoubleClick+=(o,e)=>Show();
  Get<Button>("HideApp").Click+=(o,e)=>Hide();Get<Canvas>("Plot").SizeChanged+=(o,e)=>Draw();
  var sound=Get<CheckBox>("Sound");sound.IsChecked=File.Exists(file+".sound");sound.Click+=(o,e)=>{try{if(sound.IsChecked==true)File.WriteAllText(file+".sound","1");else File.Delete(file+".sound");}catch(Exception ex){sound.IsChecked=File.Exists(file+".sound");MessageBox.Show(ex.Message);}};
  var boot=Get<CheckBox>("Boot");string command="\""+System.Reflection.Assembly.GetExecutingAssembly().Location+"\" --tray";
